@@ -7,7 +7,7 @@ services:
     name: smart-school-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build:api
+    buildCommand: npm install --include=dev && npm run build:api
     startCommand: npm run start --workspace=@smart-school/api
     healthCheckPath: /v1/health/live
     envVars:
