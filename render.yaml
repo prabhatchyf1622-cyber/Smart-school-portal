@@ -1,0 +1,55 @@
+# =====================================================================
+# Render Free-Tier Blueprint for Smart School API + WebSocket Server
+# Matches README.md Zero-Cost Exhibition Deployment Profile
+# =====================================================================
+services:
+  - type: web
+    name: smart-school-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:api
+    startCommand: npm run start --workspace=@smart-school/api
+    healthCheckPath: /v1/health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_PROFILE
+        value: exhibition_demo
+      - key: DATABASE_DRIVER
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: FILE_SIGNING_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true
+      - key: EXHIBITION_MODE
+        value: "true"
+      - key: ALLOW_DEMO_RESET
+        value: "true"
+      - key: SEED_ON_BOOT
+        value: "true"
+      - key: DEMO_DIRECTOR_PASSWORD
+        sync: false
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_TEACHER_PASSWORD
+        sync: false
+      - key: DEMO_PARENT_PASSWORD
+        sync: false
+      - key: DEMO_STUDENT_PASSWORD
+        sync: false
+      - key: PAYMENT_PROVIDER_MODE
+        value: sandbox
+      - key: SMS_PROVIDER_MODE
+        value: sandbox
+      - key: EMAIL_PROVIDER_MODE
+        value: sandbox
+      - key: VIDEO_PROVIDER_MODE
+        value: sandbox_webrtc

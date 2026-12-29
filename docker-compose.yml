@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: smart_school
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d smart_school"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      DATABASE_DRIVER: postgres
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}@postgres:5432/smart_school
+      REDIS_URL: redis://redis:6379
+      PORT: "4000"
+      EXHIBITION_MODE: "true"
+      ALLOW_DEMO_RESET: "true"
+      SEED_ON_BOOT: "true"
+      CORS_ORIGIN: http://localhost:3000,http://localhost:8081
+    ports:
+      - "4000:4000"
+
+volumes:
+  pgdata:

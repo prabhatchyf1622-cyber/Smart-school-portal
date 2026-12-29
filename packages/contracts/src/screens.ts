@@ -1,0 +1,48 @@
+export const SCREEN_REGISTRY = {
+  // Producer Admin / Director Screens (Section 57 of Producer v1.7)
+  ADM_DASH: { id: 'ADM-DASH', route: '/admin/dashboard', owner: 'Dashboard Aggregation' },
+  ADM_STU: { id: 'ADM-STU', route: '/admin/students', owner: 'Students' },
+  ADM_STAFF: { id: 'ADM-STAFF', route: '/admin/teachers-staff', owner: 'Teachers & Staff' },
+  ADM_ADM: { id: 'ADM-ADM', route: '/admin/admissions', owner: 'Admissions' },
+  ADM_CLS: { id: 'ADM-CLS', route: '/admin/classes-sections', owner: 'Classes & Sections' },
+  ADM_ACA: { id: 'ADM-ACA', route: '/admin/academic', owner: 'Academic & Timetable' },
+  ADM_FIN: { id: 'ADM-FIN', route: '/admin/fees-finance', owner: 'Fees & Finance' },
+  ADM_REP: { id: 'ADM-REP', route: '/admin/reports', owner: 'Reports & Analytics' },
+  ADM_ANN: { id: 'ADM-ANN', route: '/admin/announcements', owner: 'Announcements' },
+  ADM_APR: { id: 'ADM-APR', route: '/admin/approvals', owner: 'Approvals' },
+  ADM_USR: { id: 'ADM-USR', route: '/admin/users', owner: 'Identity / User Management' },
+  ADM_AUD: { id: 'ADM-AUD', route: '/admin/activity-logs', owner: 'Activity Logs' },
+  ADM_SET: { id: 'ADM-SET', route: '/admin/settings', owner: 'School Settings' },
+  ADM_COM: { id: 'ADM-COM', route: '/admin/communications', owner: 'Unified Communication' },
+
+  // Teacher Producer Screens (Section 32 of Producer v1.6)
+  TCH_DASH: { id: 'TCH-DASH', route: '/teacher/dashboard', owner: 'Teacher Summary' },
+  TCH_CLS: { id: 'TCH-CLS', route: '/teacher/classes', owner: 'Classes & Sections' },
+  TCH_ATT: { id: 'TCH-ATT', route: '/teacher/attendance', owner: 'Attendance Management' },
+  TCH_REG: { id: 'TCH-REG', route: '/teacher/register', owner: 'Digital Class Register' },
+  TCH_HW: { id: 'TCH-HW', route: '/teacher/homework', owner: 'Homework Management' },
+  TCH_ASN: { id: 'TCH-ASN', route: '/teacher/assignments', owner: 'Teacher Assignment Workflow' },
+  TCH_MAT: { id: 'TCH-MAT', route: '/teacher/materials', owner: 'Study Materials' },
+  TCH_EXM: { id: 'TCH-EXM', route: '/teacher/exams-results', owner: 'Examination & Results' },
+  TCH_TT: { id: 'TCH-TT', route: '/teacher/timetable', owner: 'Centralized Timetable' },
+  TCH_ANN: { id: 'TCH-ANN', route: '/teacher/announcements', owner: 'Announcements' },
+  TCH_COM: { id: 'TCH-COM', route: '/teacher/communications', owner: 'Unified Communication' },
+  TCH_PRO: { id: 'TCH-PRO', route: '/teacher/profile', owner: 'Identity & Staff' },
+
+  // Consumer Screens (Section 48 of Consumer v1.4)
+  CON_HOME_P: { id: 'CON-HOME-P', route: '/parent/home', owner: 'Consumer Aggregation' },
+  CON_CHILDREN: { id: 'CON-CHILDREN', route: '/parent/children', owner: 'Family Links' },
+  CON_ATT_P: { id: 'CON-ATT-P', route: '/parent/attendance', owner: 'Attendance Management' },
+  CON_HW_P: { id: 'CON-HW-P', route: '/parent/homework', owner: 'Homework Management' },
+  CON_RESULT_P: { id: 'CON-RESULT-P', route: '/parent/results', owner: 'Results Management' },
+  CON_FEE_P: { id: 'CON-FEE-P', route: '/parent/fees', owner: 'Fees & Finance' },
+  CON_HOME_S: { id: 'CON-HOME-S', route: '/student/home', owner: 'Consumer Aggregation' },
+  CON_CLASS_S: { id: 'CON-CLASS-S', route: '/student/classes', owner: 'Classes & Sections' },
+  CON_HW_S: { id: 'CON-HW-S', route: '/student/homework', owner: 'Homework Management' },
+  CON_ASSIGN_S: { id: 'CON-ASSIGN-S', route: '/student/assignments', owner: 'Teacher Assignment Workflow' },
+  CON_MATERIAL_S: { id: 'CON-MATERIAL-S', route: '/student/materials', owner: 'Study Materials' },
+  CON_TT_S: { id: 'CON-TT-S', route: '/student/timetable', owner: 'Centralized Timetable' },
+  CON_RESULT_S: { id: 'CON-RESULT-S', route: '/student/results', owner: 'Results Management' },
+  CON_COMM: { id: 'CON-COMM', route: '/consumer/conversations', owner: 'Unified Communication' },
+  CON_SET: { id: 'CON-SET', route: '/consumer/settings', owner: 'Identity / Preferences' }
+} as const;

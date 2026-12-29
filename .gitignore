@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+PRESENTER_NOTES.local.md
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.expo/
+web-build/
+*.tsbuildinfo
+
+# Local databases, backups, and uploads
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.dump
+data/
+pglite-data/
+uploads/
+storage/
+backups/
+logs/
+coverage/
+.turbo/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

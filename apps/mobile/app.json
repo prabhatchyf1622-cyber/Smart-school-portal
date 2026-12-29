@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Smart School Consumer",
+    "slug": "smart-school-consumer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "smartschool",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "demo.smartschool.consumer"
+    },
+    "android": {
+      "package": "demo.smartschool.consumer"
+    },
+    "extra": {
+      "exhibitionMode": true,
+      "privacyNotice": "Fictional demonstration data only. No real personal records."
+    }
+  }
+}
