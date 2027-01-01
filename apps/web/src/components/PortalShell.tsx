@@ -222,7 +222,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       <div className="main-area">
         <header className="topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <ShieldCheck size={20} color="#092777" />
+            <ShieldCheck size={20} color="#7c3aed" />
             <div>
               <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--navy)' }}>
                 {isProducer ? 'Producer Administrative Portal' : 'Consumer Family & Student Portal'}

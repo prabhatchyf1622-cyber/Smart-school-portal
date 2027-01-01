@@ -175,22 +175,22 @@ export default function AdminDashboardPage() {
           <section>
             <h3 style={{ marginBottom: 10 }}>School Overview</h3>
             <div className="grid-4">
-              <Link href="/admin/students" className="card card-active">
+              <Link href="/admin/students" className="card kpi-blue">
                 <div className="stat-label">Total Students</div>
                 <div className="stat-value">{data.school_overview.total_students}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active official student records</div>
               </Link>
-              <Link href="/admin/teachers-staff" className="card">
+              <Link href="/admin/teachers-staff" className="card kpi-emerald">
                 <div className="stat-label">Total Teachers</div>
                 <div className="stat-value">{data.school_overview.total_teachers}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active teaching personnel</div>
               </Link>
-              <Link href="/admin/teachers-staff" className="card">
+              <Link href="/admin/teachers-staff" className="card kpi-amber">
                 <div className="stat-label">Total Staff</div>
                 <div className="stat-value">{data.school_overview.total_staff}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active non-teaching staff</div>
               </Link>
-              <Link href="/admin/classes-sections" className="card card-tint">
+              <Link href="/admin/classes-sections" className="card kpi-violet">
                 <div className="stat-label">Classes &amp; Sections (Separate)</div>
                 <div className="stat-value">
                   {data.school_overview.total_classes} / {data.school_overview.total_sections}
@@ -328,15 +328,15 @@ export default function AdminDashboardPage() {
               </Link>
             </div>
             <div className="grid-3" style={{ marginBottom: 12 }}>
-              <div className="card card-active">
+              <div className="card kpi-emerald">
                 <div className="stat-label">Total Fees Collected</div>
                 <div className="stat-value">₹{data.fees_finance_overview.total_collected}</div>
               </div>
-              <div className="card">
+              <div className="card kpi-amber">
                 <div className="stat-label">Pending Fees</div>
                 <div className="stat-value">₹{data.fees_finance_overview.pending_fees}</div>
               </div>
-              <div className="card">
+              <div className="card kpi-coral">
                 <div className="stat-label">Overdue Fees</div>
                 <div className="stat-value" style={{ color: 'var(--danger)' }}>
                   ₹{data.fees_finance_overview.overdue_fees}
@@ -413,7 +413,7 @@ export default function AdminDashboardPage() {
               <h3>Quick Actions (10 Module Shortcuts)</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {QUICK_ACTIONS.map((qa) => (
-                  <Link key={qa.label} href={qa.href} className="btn btn-pill btn-primary">
+                  <Link key={qa.label} href={qa.href} className="btn btn-pill btn-soft">
                     {qa.label}
                   </Link>
                 ))}
