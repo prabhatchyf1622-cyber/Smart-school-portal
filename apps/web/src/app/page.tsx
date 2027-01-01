@@ -4,14 +4,13 @@ import React from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  Award,
   BookOpen,
   CalendarDays,
   CheckCircle2,
-  Cloud,
   GraduationCap,
+  MapPin,
   Megaphone,
-  MessageSquare,
-  ShieldCheck,
   Smartphone,
   Users
 } from 'lucide-react';
@@ -282,43 +281,110 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Bottom Trust Strip */}
+      {/* School Highlights & Education Promise */}
       <section id="features" className="lp-trust">
-        <div className="lp-section" style={{ paddingTop: 28, paddingBottom: 34 }}>
-          <div className="grid-3">
-            <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-              <span className="kpi-icon kpi-icon-violet">
-                <ShieldCheck size={18} />
+        <div className="lp-section" style={{ paddingTop: 40, paddingBottom: 42 }}>
+          <div style={{ textAlign: 'center', maxWidth: 660, margin: '0 auto 28px' }}>
+            <span className="badge badge-info" style={{ padding: '4px 12px', border: '1px solid #ddd2ff', marginBottom: 10 }}>
+              Shaping Bright Futures Since 2018
+            </span>
+            <h2 style={{ fontSize: 25, margin: '6px 0 8px', color: '#0f172a', letterSpacing: '-0.02em' }}>
+              Why Families Choose The Alupi Vidyapeeth Academy
+            </h2>
+            <p style={{ fontSize: 14, color: '#64748b', margin: 0 }}>
+              Quality education, strong values, and personal care for every learner in New Area, Rafiganj.
+            </p>
+          </div>
+
+          <div className="grid-3" style={{ marginBottom: 28 }}>
+            <div className="lp-feature-card" style={{ padding: 20, borderBottom: '3px solid #3b82f6' }}>
+              <span className="kpi-icon kpi-icon-blue" style={{ marginBottom: 12 }}>
+                <BookOpen size={18} />
               </span>
+              <h3 style={{ margin: '0 0 6px', fontSize: 15.5, color: '#0f172a' }}>Strong Academic Foundation</h3>
+              <p style={{ margin: 0, fontSize: 13, color: '#64748b', lineHeight: 1.55 }}>
+                Clear concept-based teaching, regular homework, structured revisions, and timely assessments that help students build lasting confidence.
+              </p>
+            </div>
+            <div className="lp-feature-card" style={{ padding: 20, borderBottom: '3px solid #7c3aed' }}>
+              <span className="kpi-icon kpi-icon-violet" style={{ marginBottom: 12 }}>
+                <GraduationCap size={18} />
+              </span>
+              <h3 style={{ margin: '0 0 6px', fontSize: 15.5, color: '#0f172a' }}>Caring &amp; Dedicated Teachers</h3>
+              <p style={{ margin: 0, fontSize: 13, color: '#64748b', lineHeight: 1.55 }}>
+                Supportive educators focused on individual attention, classroom discipline, curiosity, and regular updates with parents.
+              </p>
+            </div>
+            <div className="lp-feature-card" style={{ padding: 20, borderBottom: '3px solid #10b981' }}>
+              <span className="kpi-icon kpi-icon-emerald" style={{ marginBottom: 12 }}>
+                <Award size={18} />
+              </span>
+              <h3 style={{ margin: '0 0 6px', fontSize: 15.5, color: '#0f172a' }}>Values &amp; Holistic Growth</h3>
+              <p style={{ margin: 0, fontSize: 13, color: '#64748b', lineHeight: 1.55 }}>
+                Nurturing responsible, well-rounded students by blending traditional moral values with modern digital learning.
+              </p>
+            </div>
+          </div>
+
+          {/* School Spotlight / Admissions Promo Banner */}
+          <div
+            className="hero-banner"
+            style={{
+              padding: '24px 28px',
+              borderRadius: 18,
+              alignItems: 'center'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <img
+                src="/ava-logo.png"
+                alt="The Alupi Vidyapeeth Academy Crest"
+                width={56}
+                height={56}
+                style={{ objectFit: 'contain', filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.28))' }}
+              />
               <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: 14, color: '#0f172a' }}>Authoritative Security</h4>
-                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>
-                  Server-side RBAC, family isolation boundaries, and append-only audit history.
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
+                  <span className="hero-meta-pill">Academic Session 2026-27</span>
+                  <span className="hero-meta-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    <MapPin size={10} /> New Area, Rafiganj
+                  </span>
+                </div>
+                <h3 style={{ margin: '4px 0 3px', fontSize: 19, color: '#ffffff' }}>
+                  Empowering Young Minds for a Brighter Tomorrow
+                </h3>
+                <p style={{ margin: 0, fontSize: 13, color: '#dbe3f8' }}>
+                  Stay connected with daily classes, homework, attendance, notices, and school progress — all in one place.
                 </p>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-              <span className="kpi-icon kpi-icon-blue">
-                <MessageSquare size={18} />
-              </span>
-              <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: 14, color: '#0f172a' }}>Unified Live Chat</h4>
-                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>
-                  Authenticated real-time WebSocket messaging between teachers, parents, and leadership.
-                </p>
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-              <span className="kpi-icon kpi-icon-emerald">
-                <Cloud size={18} />
-              </span>
-              <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: 14, color: '#0f172a' }}>Cloud Sync &amp; Backup</h4>
-                <p style={{ margin: 0, fontSize: 12.5, color: '#64748b' }}>
-                  Shared PostgreSQL cloud database powering live updates with zero duplicate stores.
-                </p>
-              </div>
-            </div>
+
+            <Link
+              href={me ? dashboardHref : '/login'}
+              className="btn"
+              style={{
+                background: '#ffffff',
+                color: '#1e2949',
+                borderColor: '#ffffff',
+                padding: '10px 18px',
+                fontSize: 13.5,
+                fontWeight: 700
+              }}
+            >
+              <span>{me ? 'Go to Portal' : 'Access School Portal'}</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div
+            style={{
+              marginTop: 22,
+              textAlign: 'center',
+              fontSize: 12,
+              color: '#64748b'
+            }}
+          >
+            &copy; 2026-27 <strong>The Alupi Vidyapeeth Academy</strong> &bull; New Area, Rafiganj &bull; ESTD 2018
           </div>
         </div>
       </section>
