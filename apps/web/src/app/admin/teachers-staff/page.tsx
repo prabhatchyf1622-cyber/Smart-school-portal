@@ -287,40 +287,51 @@ export default function TeachersStaffPage() {
               <tbody>
                 {staff.map((s) => (
                   <tr key={s.id}>
-                    <td>{s.employee_code}</td>
-                    <td><strong>{s.display_name}</strong></td>
-                    <td>
-                      {s.staff_category} &bull; {s.designation}
+                    <td className="cell-nowrap">
+                      <span className="code-pill">{s.employee_code}</span>
                     </td>
+                    <td className="cell-nowrap"><strong>{s.display_name}</strong></td>
                     <td>
-                      {s.active_assignments_count} assignments / {s.timetable_periods_count} timetable periods
+                      <div style={{ fontWeight: 600, fontSize: 12, color: 'var(--primary)' }}>
+                        {s.staff_category.replace(/_/g, ' ')}
+                      </div>
+                      <div style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>{s.designation}</div>
                     </td>
-                    <td>{s.account_email ?? 'No login linked'}</td>
-                    <td>
+                    <td className="cell-nowrap" style={{ fontSize: 12.5 }}>
+                      <span><strong>{s.active_assignments_count}</strong> allocations</span>
+                      <span style={{ color: 'var(--ink-muted)' }}> &bull; </span>
+                      <span><strong>{s.timetable_periods_count}</strong> periods</span>
+                    </td>
+                    <td style={{ fontSize: 12.5, color: s.account_email ? 'var(--ink)' : 'var(--ink-muted)' }}>
+                      {s.account_email ?? 'No login linked'}
+                    </td>
+                    <td className="cell-nowrap">
                       <span className={`badge ${s.status === 'ACTIVE' ? 'badge-success' : 'badge-warning'}`}>
                         {s.status}
                       </span>
                     </td>
-                    <td style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      <button
-                        type="button"
-                        className="btn"
-                        onClick={() => {
-                          setEditingStaff(s);
-                          setEditForm({ display_name: s.display_name, designation: s.designation, department: s.department ?? '' });
-                        }}
-                      >
-                        Edit
-                      </button>
-                      {s.status !== 'ACTIVE' && (
-                        <button type="button" className="btn" onClick={() => void handleStatus(s.id, 'ACTIVE')}>Activate</button>
-                      )}
-                      {s.status === 'ACTIVE' && (
-                        <button type="button" className="btn" onClick={() => void handleStatus(s.id, 'INACTIVE')}>Deactivate</button>
-                      )}
-                      {s.status !== 'ARCHIVED' && (
-                        <button type="button" className="btn btn-danger" onClick={() => void handleStatus(s.id, 'ARCHIVED')}>Archive</button>
-                      )}
+                    <td className="cell-nowrap">
+                      <div className="table-actions">
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => {
+                            setEditingStaff(s);
+                            setEditForm({ display_name: s.display_name, designation: s.designation, department: s.department ?? '' });
+                          }}
+                        >
+                          Edit
+                        </button>
+                        {s.status !== 'ACTIVE' && (
+                          <button type="button" className="btn btn-sm btn-soft" onClick={() => void handleStatus(s.id, 'ACTIVE')}>Activate</button>
+                        )}
+                        {s.status === 'ACTIVE' && (
+                          <button type="button" className="btn btn-sm" onClick={() => void handleStatus(s.id, 'INACTIVE')}>Deactivate</button>
+                        )}
+                        {s.status !== 'ARCHIVED' && (
+                          <button type="button" className="btn btn-sm btn-danger" onClick={() => void handleStatus(s.id, 'ARCHIVED')}>Archive</button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}

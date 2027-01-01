@@ -257,19 +257,27 @@ a {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  background:
+    radial-gradient(circle at 96% 15%, rgba(124, 58, 237, 0.1) 0%, transparent 42%),
+    linear-gradient(120deg, #ffffff 0%, #f8f7ff 100%);
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 .page-header h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.02em;
 }
 
 .page-header p {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   color: var(--ink-muted);
   font-size: 13px;
 }
@@ -579,6 +587,13 @@ a.card:hover {
   color: #ffffff;
 }
 
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
 .kpi-top {
   display: flex;
   justify-content: space-between;
@@ -689,21 +704,22 @@ a.card:hover {
   overflow-x: auto;
   border-radius: 12px;
   border: 1px solid var(--border);
+  background: #ffffff;
 }
 
 table.data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 13px;
   background: #ffffff;
 }
 
 table.data-table th,
 table.data-table td {
   text-align: left;
-  padding: 11px 14px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 table.data-table tbody tr:last-child td {
@@ -715,12 +731,99 @@ table.data-table tbody tr:hover td {
 }
 
 table.data-table th {
-  font-size: 11.5px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-  background: var(--surface-muted);
+  letter-spacing: 0.045em;
+  color: #475569;
+  background: #f4f6fb;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.cell-nowrap {
+  white-space: nowrap;
+}
+
+.code-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.form-section-divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 16px 0 14px;
+}
+
+.form-subhead {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin: 0 0 10px;
+}
+
+.state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 14px;
+  border: 1px dashed #cbd5e1;
+  background: linear-gradient(180deg, #fafbfe 0%, #f4f6fb 100%);
+  color: var(--ink);
+}
+
+.state-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.state-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.state-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--primary-border);
+  border-top-color: var(--primary);
+  border-radius: 999px;
+  animation: spin 0.7s linear infinite;
 }
 
 .alert {

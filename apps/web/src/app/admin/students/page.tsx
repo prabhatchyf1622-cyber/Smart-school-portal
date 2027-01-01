@@ -248,7 +248,8 @@ export default function StudentsPage() {
 
         <section className="card">
           <h3>Add Guardian &amp; Link Student</h3>
-          <form onSubmit={handleCreateGuardian} className="form-grid" style={{ marginBottom: 14 }}>
+          <p className="form-subhead">Step 1 &bull; Add Guardian Profile</p>
+          <form onSubmit={handleCreateGuardian} className="form-grid">
             <div className="field">
               <label>Guardian Name</label>
               <input
@@ -267,12 +268,14 @@ export default function StudentsPage() {
               />
             </div>
             <div style={{ gridColumn: '1 / -1' }}>
-              <button type="submit" className="btn">
+              <button type="submit" className="btn btn-soft">
                 Save Guardian
               </button>
             </div>
           </form>
 
+          <hr className="form-section-divider" />
+          <p className="form-subhead">Step 2 &bull; Link Guardian to Student</p>
           <form onSubmit={handleCreateLink} className="form-grid">
             <div className="field">
               <label>Guardian</label>
@@ -408,47 +411,49 @@ export default function StudentsPage() {
               <tbody>
                 {students.map((s) => (
                   <tr key={s.id}>
-                    <td>{s.student_number}</td>
-                    <td><strong>{s.display_name}</strong></td>
-                    <td>
+                    <td className="cell-nowrap"><span className="code-pill">{s.student_number}</span></td>
+                    <td className="cell-nowrap"><strong>{s.display_name}</strong></td>
+                    <td className="cell-nowrap">
                       {s.class_name ? `${s.class_name} — Sec ${s.section_name}` : 'Unallocated'}
                     </td>
-                    <td>{String(s.date_of_birth).slice(0, 10)}</td>
-                    <td>
+                    <td className="cell-nowrap">{String(s.date_of_birth).slice(0, 10)}</td>
+                    <td className="cell-nowrap">
                       <span className={`badge ${s.status === 'ACTIVE' ? 'badge-success' : 'badge-warning'}`}>
                         {s.status}
                       </span>
                     </td>
-                    <td style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      <button
-                        type="button"
-                        className="btn"
-                        onClick={() => {
-                          setEditingStudent(s);
-                          setStuEditForm({
-                            display_name: s.display_name,
-                            date_of_birth: String(s.date_of_birth).slice(0, 10),
-                            gender: s.gender || 'UNSPECIFIED'
-                          });
-                        }}
-                      >
-                        Edit
-                      </button>
-                      {s.status !== 'ACTIVE' && (
-                        <button type="button" className="btn" onClick={() => void handleStatus(s.id, 'ACTIVE')}>
-                          Activate
+                    <td className="cell-nowrap">
+                      <div className="table-actions">
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => {
+                            setEditingStudent(s);
+                            setStuEditForm({
+                              display_name: s.display_name,
+                              date_of_birth: String(s.date_of_birth).slice(0, 10),
+                              gender: s.gender || 'UNSPECIFIED'
+                            });
+                          }}
+                        >
+                          Edit
                         </button>
-                      )}
-                      {s.status === 'ACTIVE' && (
-                        <button type="button" className="btn" onClick={() => void handleStatus(s.id, 'INACTIVE')}>
-                          Deactivate
-                        </button>
-                      )}
-                      {s.status !== 'ARCHIVED' && (
-                        <button type="button" className="btn btn-danger" onClick={() => void handleStatus(s.id, 'ARCHIVED')}>
-                          Archive
-                        </button>
-                      )}
+                        {s.status !== 'ACTIVE' && (
+                          <button type="button" className="btn btn-sm btn-soft" onClick={() => void handleStatus(s.id, 'ACTIVE')}>
+                            Activate
+                          </button>
+                        )}
+                        {s.status === 'ACTIVE' && (
+                          <button type="button" className="btn btn-sm" onClick={() => void handleStatus(s.id, 'INACTIVE')}>
+                            Deactivate
+                          </button>
+                        )}
+                        {s.status !== 'ARCHIVED' && (
+                          <button type="button" className="btn btn-sm btn-danger" onClick={() => void handleStatus(s.id, 'ARCHIVED')}>
+                            Archive
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -472,10 +477,10 @@ export default function StudentsPage() {
                   <td>{g.email ?? '—'}</td>
                   <td>{g.phone ?? '—'}</td>
                   <td>{g.active_children_count}</td>
-                  <td>
+                  <td className="cell-nowrap">
                     <button
                       type="button"
-                      className="btn"
+                      className="btn btn-sm"
                       onClick={() => {
                         setEditingGuardian(g);
                         setGuarEditForm({ name: g.name, phone: g.phone ?? '', email: g.email ?? '' });
@@ -510,17 +515,19 @@ export default function StudentsPage() {
                   <td>{l.guardian_name}</td>
                   <td>{l.student_name} ({l.student_number})</td>
                   <td>{l.relationship}</td>
-                  <td><span className={`badge ${l.state === 'ACTIVE' ? 'badge-success' : 'badge-warning'}`}>{l.state}</span></td>
-                  <td style={{ display: 'flex', gap: 6 }}>
-                    {l.state !== 'ACTIVE' && (
-                      <button type="button" className="btn" onClick={() => void handleLinkState(l.id, 'ACTIVE')}>Verify / Activate</button>
-                    )}
-                    {l.state === 'ACTIVE' && (
-                      <button type="button" className="btn" onClick={() => void handleLinkState(l.id, 'SUSPENDED')}>Suspend</button>
-                    )}
-                    {l.state !== 'REMOVED' && (
-                      <button type="button" className="btn btn-danger" onClick={() => void handleLinkState(l.id, 'REMOVED')}>Remove</button>
-                    )}
+                  <td className="cell-nowrap"><span className={`badge ${l.state === 'ACTIVE' ? 'badge-success' : 'badge-warning'}`}>{l.state}</span></td>
+                  <td className="cell-nowrap">
+                    <div className="table-actions">
+                      {l.state !== 'ACTIVE' && (
+                        <button type="button" className="btn btn-sm btn-soft" onClick={() => void handleLinkState(l.id, 'ACTIVE')}>Verify / Activate</button>
+                      )}
+                      {l.state === 'ACTIVE' && (
+                        <button type="button" className="btn btn-sm" onClick={() => void handleLinkState(l.id, 'SUSPENDED')}>Suspend</button>
+                      )}
+                      {l.state !== 'REMOVED' && (
+                        <button type="button" className="btn btn-sm btn-danger" onClick={() => void handleLinkState(l.id, 'REMOVED')}>Remove</button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

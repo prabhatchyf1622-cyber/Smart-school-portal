@@ -251,7 +251,15 @@ export default function AdminDashboardPage() {
               )}
             </div>
             {data.todays_attendance.student_sections.length === 0 ? (
-              <EmptyState title="No active sections" detail="Configure sections under Classes & Sections." />
+              <EmptyState
+                title="No active sections"
+                detail="Configure sections under Classes & Sections to start tracking daily attendance."
+                action={
+                  <Link href="/admin/classes-sections" className="btn btn-soft btn-sm">
+                    Configure Sections →
+                  </Link>
+                }
+              />
             ) : (
               <div className="grid-2">
                 {data.todays_attendance.student_sections.map((sec) => (
