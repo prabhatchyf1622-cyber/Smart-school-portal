@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Briefcase, GraduationCap, Layers, Users } from 'lucide-react';
+import { Briefcase, GraduationCap, Layers, RefreshCw, Users } from 'lucide-react';
 import { apiRequest, ApiClientError } from '@/lib/api-client';
 import { useAuth } from '@/lib/auth-context';
 import { AttendanceDonutChart } from '@/components/DonutChart';
@@ -148,39 +148,36 @@ export default function AdminDashboardPage() {
     <PortalShell>
       {/* Section A: Welcome Section */}
       <section className="hero-banner">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           {isDirector && (
-            <img
-              src="/director-photo.jpg"
-              alt="Director, The Alupi Vidyapeeth Academy"
-              width={60}
-              height={60}
-              style={{
-                borderRadius: '999px',
-                objectFit: 'cover',
-                objectPosition: 'top',
-                border: '3px solid #ffffff',
-                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.22)',
-                flexShrink: 0
-              }}
-            />
+            <div className="director-avatar-wrap">
+              <img
+                src="/director-photo.jpg"
+                alt="Director, The Alupi Vidyapeeth Academy"
+              />
+              <span className="director-ribbon">Director</span>
+            </div>
           )}
           <div>
-            <h1>
-              {isDirector ? 'Welcome, Director!' : 'Welcome, Administrator!'}
-            </h1>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+              <h1>
+                {isDirector ? 'Welcome, Director!' : 'Welcome, Administrator!'}
+              </h1>
+              <span className="hero-meta-pill">Administrative Dashboard</span>
+            </div>
             <p>
               The Alupi Vidyapeeth Academy &bull; New Area, Rafiganj &bull; Session:{' '}
               <strong>{me?.active_academic_session?.name}</strong> &bull; {todayFormatted}
             </p>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <span className="hero-badge">
             {isDirector ? 'Director Sections A–I' : 'Administrator Sections A–J'}
           </span>
           <button type="button" className="hero-refresh-btn" onClick={() => void load()}>
-            Refresh
+            <RefreshCw size={14} />
+            <span>Refresh</span>
           </button>
         </div>
       </section>
