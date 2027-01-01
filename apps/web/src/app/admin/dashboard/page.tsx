@@ -146,21 +146,21 @@ export default function AdminDashboardPage() {
   return (
     <PortalShell>
       {/* Section A: Welcome Section */}
-      <section className="card" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+      <section className="hero-banner">
         <div>
-          <h1 style={{ margin: 0, fontSize: 22, color: 'var(--navy)' }}>
+          <h1>
             {isDirector ? 'Welcome, Director!' : 'Welcome, Administrator!'}
           </h1>
-          <p style={{ margin: '4px 0 0', color: 'var(--ink-muted)', fontSize: 13.5 }}>
+          <p>
             {me?.school?.display_name} &bull; Active Session:{' '}
             <strong>{me?.active_academic_session?.name}</strong> &bull; {todayFormatted}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <span className="badge badge-info">
+          <span className="hero-badge">
             {isDirector ? 'Director Sections A–I' : 'Administrator Sections A–J'}
           </span>
-          <button type="button" className="btn" onClick={() => void load()}>
+          <button type="button" className="hero-refresh-btn" onClick={() => void load()}>
             Refresh
           </button>
         </div>
@@ -175,7 +175,7 @@ export default function AdminDashboardPage() {
           <section>
             <h3 style={{ marginBottom: 10 }}>School Overview</h3>
             <div className="grid-4">
-              <Link href="/admin/students" className="card">
+              <Link href="/admin/students" className="card card-active">
                 <div className="stat-label">Total Students</div>
                 <div className="stat-value">{data.school_overview.total_students}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active official student records</div>
@@ -190,7 +190,7 @@ export default function AdminDashboardPage() {
                 <div className="stat-value">{data.school_overview.total_staff}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active non-teaching staff</div>
               </Link>
-              <Link href="/admin/classes-sections" className="card">
+              <Link href="/admin/classes-sections" className="card card-tint">
                 <div className="stat-label">Classes &amp; Sections (Separate)</div>
                 <div className="stat-value">
                   {data.school_overview.total_classes} / {data.school_overview.total_sections}
@@ -328,7 +328,7 @@ export default function AdminDashboardPage() {
               </Link>
             </div>
             <div className="grid-3" style={{ marginBottom: 12 }}>
-              <div className="card">
+              <div className="card card-active">
                 <div className="stat-label">Total Fees Collected</div>
                 <div className="stat-value">₹{data.fees_finance_overview.total_collected}</div>
               </div>
@@ -413,7 +413,7 @@ export default function AdminDashboardPage() {
               <h3>Quick Actions (10 Module Shortcuts)</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {QUICK_ACTIONS.map((qa) => (
-                  <Link key={qa.label} href={qa.href} className="btn">
+                  <Link key={qa.label} href={qa.href} className="btn btn-pill btn-primary">
                     {qa.label}
                   </Link>
                 ))}
