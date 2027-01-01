@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { Briefcase, GraduationCap, Layers, Users } from 'lucide-react';
 import { apiRequest, ApiClientError } from '@/lib/api-client';
 import { useAuth } from '@/lib/auth-context';
 import { AttendanceDonutChart } from '@/components/DonutChart';
@@ -176,22 +177,42 @@ export default function AdminDashboardPage() {
             <h3 style={{ marginBottom: 10 }}>School Overview</h3>
             <div className="grid-4">
               <Link href="/admin/students" className="card kpi-blue">
-                <div className="stat-label">Total Students</div>
+                <div className="kpi-top">
+                  <div className="stat-label">Total Students</div>
+                  <span className="kpi-icon kpi-icon-blue">
+                    <Users size={18} />
+                  </span>
+                </div>
                 <div className="stat-value">{data.school_overview.total_students}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active official student records</div>
               </Link>
               <Link href="/admin/teachers-staff" className="card kpi-emerald">
-                <div className="stat-label">Total Teachers</div>
+                <div className="kpi-top">
+                  <div className="stat-label">Total Teachers</div>
+                  <span className="kpi-icon kpi-icon-emerald">
+                    <GraduationCap size={18} />
+                  </span>
+                </div>
                 <div className="stat-value">{data.school_overview.total_teachers}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active teaching personnel</div>
               </Link>
               <Link href="/admin/teachers-staff" className="card kpi-amber">
-                <div className="stat-label">Total Staff</div>
+                <div className="kpi-top">
+                  <div className="stat-label">Total Staff</div>
+                  <span className="kpi-icon kpi-icon-amber">
+                    <Briefcase size={18} />
+                  </span>
+                </div>
                 <div className="stat-value">{data.school_overview.total_staff}</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Active non-teaching staff</div>
               </Link>
               <Link href="/admin/classes-sections" className="card kpi-violet">
-                <div className="stat-label">Classes &amp; Sections (Separate)</div>
+                <div className="kpi-top">
+                  <div className="stat-label">Classes &amp; Sections (Separate)</div>
+                  <span className="kpi-icon kpi-icon-violet">
+                    <Layers size={18} />
+                  </span>
+                </div>
                 <div className="stat-value">
                   {data.school_overview.total_classes} / {data.school_overview.total_sections}
                 </div>
