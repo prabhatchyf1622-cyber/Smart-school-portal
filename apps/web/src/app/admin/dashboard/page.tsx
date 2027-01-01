@@ -148,14 +148,32 @@ export default function AdminDashboardPage() {
     <PortalShell>
       {/* Section A: Welcome Section */}
       <section className="hero-banner">
-        <div>
-          <h1>
-            {isDirector ? 'Welcome, Director!' : 'Welcome, Administrator!'}
-          </h1>
-          <p>
-            {me?.school?.display_name} &bull; Active Session:{' '}
-            <strong>{me?.active_academic_session?.name}</strong> &bull; {todayFormatted}
-          </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          {isDirector && (
+            <img
+              src="/director-photo.jpg"
+              alt="Director, The Alupi Vidyapeeth Academy"
+              width={60}
+              height={60}
+              style={{
+                borderRadius: '999px',
+                objectFit: 'cover',
+                objectPosition: 'top',
+                border: '3px solid #ffffff',
+                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.22)',
+                flexShrink: 0
+              }}
+            />
+          )}
+          <div>
+            <h1>
+              {isDirector ? 'Welcome, Director!' : 'Welcome, Administrator!'}
+            </h1>
+            <p>
+              The Alupi Vidyapeeth Academy &bull; New Area, Rafiganj &bull; Session:{' '}
+              <strong>{me?.active_academic_session?.name}</strong> &bull; {todayFormatted}
+            </p>
+          </div>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <span className="hero-badge">

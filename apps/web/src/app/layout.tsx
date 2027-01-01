@@ -3,9 +3,12 @@ import './globals.css';
 import { AuthProvider } from '@/lib/auth-context';
 
 export const metadata: Metadata = {
-  title: 'Smart School Administrative System — Exhibition Demo',
+  title: 'The Alupi Vidyapeeth Academy — New Area, Rafiganj',
   description:
-    'Integrated Smart School ecosystem with Administrative Website, Teacher Workspace, and Consumer Parent-Student Experience using fictional demonstration data.'
+    'Integrated Smart School ecosystem for The Alupi Vidyapeeth Academy, New Area, Rafiganj — Administrative Website, Teacher Workspace, and Consumer Parent–Student Portal.',
+  icons: {
+    icon: '/ava-logo.png'
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -14,10 +17,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <div className="demo-banner">
           <span>
-            <strong>DEMONSTRATION DATA ONLY</strong> — Neutral Demo Identity (Horizon Academy). No real
-            personal, student, or financial records.
+            <strong>THE ALUPI VIDYAPEETH ACADEMY</strong> — New Area, Rafiganj &bull; Integrated Smart
+            School Portal
           </span>
-          <span>Payment, SMS, Email &amp; Video use clearly labelled Sandbox Adapters</span>
+          <span>Live Cloud System &bull; Sandbox Adapters for Demo Safety</span>
         </div>
         <AuthProvider>{children}</AuthProvider>
       </body>

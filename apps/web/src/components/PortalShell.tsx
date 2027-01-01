@@ -19,7 +19,6 @@ import {
   MessageSquare,
   Search,
   Settings,
-  ShieldCheck,
   UserCog,
   Users,
   Wallet
@@ -181,8 +180,20 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <h2>{me.school?.display_name ?? 'Smart School System'}</h2>
-          <p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <img
+              src="/ava-logo.png"
+              alt="The Alupi Vidyapeeth Academy Logo"
+              width={40}
+              height={40}
+              style={{ borderRadius: 8, objectFit: 'contain', flexShrink: 0 }}
+            />
+            <div style={{ minWidth: 0 }}>
+              <h2 style={{ fontSize: 13.5, lineHeight: 1.25 }}>The Alupi Vidyapeeth Academy</h2>
+              <p style={{ marginTop: 2, fontSize: 11 }}>New Area, Rafiganj</p>
+            </div>
+          </div>
+          <p style={{ marginTop: 8 }}>
             Session: <strong>{me.active_academic_session?.name ?? 'N/A'}</strong> &bull; {role}
           </p>
         </div>
@@ -222,13 +233,19 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       <div className="main-area">
         <header className="topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <ShieldCheck size={20} color="#7c3aed" />
+            <img
+              src="/ava-logo.png"
+              alt="AVA Logo"
+              width={28}
+              height={28}
+              style={{ objectFit: 'contain', flexShrink: 0 }}
+            />
             <div>
               <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--navy)' }}>
-                {isProducer ? 'Producer Administrative Portal' : 'Consumer Family & Student Portal'}
+                {isProducer ? 'The Alupi Vidyapeeth Academy' : 'Family & Student Portal'}
               </div>
               <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                Signed in as {me.user.display_name} ({role})
+                Signed in as {role === 'DIRECTOR' ? 'Director' : me.user.display_name} ({role})
               </div>
             </div>
           </div>

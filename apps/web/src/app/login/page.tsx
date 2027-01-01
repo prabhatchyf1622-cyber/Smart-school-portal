@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Lock } from 'lucide-react';
 import { ApiClientError } from '@/lib/api-client';
 import { useAuth } from '@/lib/auth-context';
 
@@ -53,9 +52,22 @@ export default function LoginPage() {
     <main style={{ maxWidth: 880, margin: '42px auto', padding: '0 20px' }}>
       <div className="grid-2">
         <section className="card">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-            <Lock size={18} color="#14213d" />
-            <h2 style={{ margin: 0, color: 'var(--navy)' }}>Account Sign In</h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+            <img
+              src="/ava-logo.png"
+              alt="The Alupi Vidyapeeth Academy Logo"
+              width={48}
+              height={48}
+              style={{ objectFit: 'contain', flexShrink: 0 }}
+            />
+            <div>
+              <h2 style={{ margin: 0, color: 'var(--navy)', fontSize: 18 }}>
+                The Alupi Vidyapeeth Academy
+              </h2>
+              <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+                New Area, Rafiganj &bull; Account Sign In
+              </div>
+            </div>
           </div>
           <p style={{ fontSize: 13, color: 'var(--ink-muted)', marginTop: 0 }}>
             Public self-registration is disabled. Sign in with an individual provisioned school

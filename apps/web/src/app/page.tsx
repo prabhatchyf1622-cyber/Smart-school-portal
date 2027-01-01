@@ -22,15 +22,25 @@ export default function LandingPage() {
   return (
     <main style={{ maxWidth: 1120, margin: '0 auto', padding: '42px 20px 64px' }}>
       <div className="card" style={{ padding: 32, marginBottom: 24 }}>
-        <span className="badge badge-info">Public Exhibition Deployment &bull; Fictional Data Only</span>
-        <h1 style={{ fontSize: 32, margin: '12px 0 8px', color: 'var(--navy)' }}>
-          Smart School Administrative System
-        </h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', marginBottom: 12 }}>
+          <img
+            src="/ava-logo.png"
+            alt="The Alupi Vidyapeeth Academy Logo"
+            width={72}
+            height={72}
+            style={{ objectFit: 'contain', flexShrink: 0 }}
+          />
+          <div>
+            <span className="badge badge-info">New Area, Rafiganj &bull; ESTD 2018</span>
+            <h1 style={{ fontSize: 30, margin: '8px 0 4px', color: 'var(--navy)' }}>
+              The Alupi Vidyapeeth Academy
+            </h1>
+          </div>
+        </div>
         <p style={{ fontSize: 15.5, color: 'var(--ink-muted)', maxWidth: 760 }}>
-          An integrated school ecosystem combining a Producer Administrative Website (Director,
-          Administrator, and Teacher workspaces) and a Consumer Parent–Student Experience powered by
-          one shared NestJS backend, one authoritative PostgreSQL database, and one unified real-time
-          communication server.
+          Integrated Smart School Administrative System combining a Producer Administrative Website
+          (Director, Administrator, and Teacher workspaces) and a Consumer Parent–Student Experience
+          powered by one shared backend, database, and unified real-time communication server.
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
