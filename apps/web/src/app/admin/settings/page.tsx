@@ -35,6 +35,8 @@ export default function SchoolSettingsPage() {
   const [editingPolicy, setEditingPolicy] = useState<{ key: string; json: string; version: number } | null>(null);
   const [prefsForm, setPrefsForm] = useState({ date_format: 'YYYY-MM-DD', time_format: '24H', timezone: 'Asia/Kolkata', default_language: 'en' });
   const [resetConfirm, setResetConfirm] = useState('');
+  const [pwForm, setPwForm] = useState({ current_password: '', new_password: '' });
+  const [pwSaving, setPwSaving] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -180,6 +182,22 @@ export default function SchoolSettingsPage() {
     }
   }
 
+  async function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setFeedback(null);
+    setPwSaving(true);
+    try {
+      await apiRequest('/auth/change-password', { method: 'POST', body: pwForm });
+      setPwForm({ current_password: '', new_password: '' });
+      setFeedback('Your password has been updated securely and other active sessions were revoked.');
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : 'Unable to change password.');
+    } finally {
+      setPwSaving(false);
+    }
+  }
+
   return (
     <PortalShell>
       <div className="page-header">
@@ -195,6 +213,46 @@ export default function SchoolSettingsPage() {
 
       {data && (
         <>
+          <section className="card">
+            <div className="card-header-row">
+              <div>
+                <h3 style={{ margin: 0 }}>My Account &amp; Change Password</h3>
+                <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'var(--ink-muted)' }}>
+                  Signed in as <strong>{me?.user.display_name}</strong> ({me?.user.email}) &bull;{' '}
+                  <span className="badge badge-info">{me?.user.role}</span>
+                </p>
+              </div>
+            </div>
+            <form onSubmit={handleChangePassword} className="form-grid" style={{ alignItems: 'end' }}>
+              <div className="field">
+                <label>Current Password</label>
+                <input
+                  type="password"
+                  required
+                  value={pwForm.current_password}
+                  onChange={(e) => setPwForm({ ...pwForm, current_password: e.target.value })}
+                  placeholder="Enter current password"
+                />
+              </div>
+              <div className="field">
+                <label>New Password (min 8 chars)</label>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  value={pwForm.new_password}
+                  onChange={(e) => setPwForm({ ...pwForm, new_password: e.target.value })}
+                  placeholder="Enter new password"
+                />
+              </div>
+              <div>
+                <button type="submit" className="btn btn-primary" disabled={pwSaving}>
+                  {pwSaving ? 'Updating...' : 'Update My Password'}
+                </button>
+              </div>
+            </form>
+          </section>
+
           <div className="grid-2">
             <section className="card">
               <h3>G1 Institutional Profile</h3>
