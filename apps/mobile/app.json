@@ -16,7 +16,10 @@
     },
     "extra": {
       "exhibitionMode": true,
-      "privacyNotice": "Fictional demonstration data only. No real personal records."
+      "privacyNotice": "Fictional demonstration data only. No real personal records.",
+      "eas": {
+        "projectId": "913e2668-d3a8-48bf-95bd-8330ca593d1a"
+      }
     }
   }
 }

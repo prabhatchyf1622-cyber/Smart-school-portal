@@ -9,11 +9,9 @@ import {
   Crown,
   Eye,
   EyeOff,
-  GraduationCap,
   KeyRound,
   Lock,
-  User,
-  Users
+  User
 } from 'lucide-react';
 import { ApiClientError } from '@/lib/api-client';
 import { useAuth } from '@/lib/auth-context';
@@ -21,9 +19,7 @@ import { useAuth } from '@/lib/auth-context';
 const FICTIONAL_IDENTIFIERS = [
   { role: 'Director', email: 'director@horizon.demo.invalid', icon: <Crown size={14} /> },
   { role: 'Administrator', email: 'admin@horizon.demo.invalid', icon: <KeyRound size={14} /> },
-  { role: 'Teacher', email: 'ananya.sharma@horizon.demo.invalid', icon: <BookOpen size={14} /> },
-  { role: 'Parent', email: 'priya.kapoor@horizon.demo.invalid', icon: <Users size={14} /> },
-  { role: 'Student', email: 'aarav.kapoor@horizon.demo.invalid', icon: <GraduationCap size={14} /> }
+  { role: 'Teacher', email: 'ananya.sharma@horizon.demo.invalid', icon: <BookOpen size={14} /> }
 ];
 
 export default function LoginPage() {

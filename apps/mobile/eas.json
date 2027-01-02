@@ -1,0 +1,13 @@
+﻿{
+  "cli": { "version": ">= 12.0.0" },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://smart-school-api-n1qg.onrender.com/v1",
+        "EXPO_PUBLIC_WS_URL": "wss://smart-school-api-n1qg.onrender.com/ws"
+      }
+    }
+  }
+}
