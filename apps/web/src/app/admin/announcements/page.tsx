@@ -98,8 +98,8 @@ export default function AnnouncementsPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Announcements &amp; Notification Dispatches (ADM-ANN)</h1>
-          <p>Authored school notices separated from system-generated notifications. External Email/SMS use Sandbox Adapters.</p>
+          <h1>Announcements</h1>
+          <p>Publish official school notices, circulars, and updates for parents, students, and staff.</p>
         </div>
       </div>
 
@@ -189,12 +189,12 @@ export default function AnnouncementsPage() {
                       <span className={`badge ${a.status === 'PUBLISHED' ? 'badge-success' : 'badge-warning'}`}>{a.status}</span>
                     </div>
                     <p style={{ fontSize: 13, margin: '4px 0 8px' }}>{a.content}</p>
-                    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                      <span className="badge">Audience: {a.target_audience}</span>
+                    <div className="table-actions">
+                      <span className="badge badge-info">Audience: {a.target_audience}</span>
                       {a.status !== 'ARCHIVED' && (
                         <button
                           type="button"
-                          className="btn"
+                          className="btn btn-sm"
                           onClick={() => {
                             setEditingId(a.id);
                             setEditForm({ title: a.title, content: a.content, category: a.category, target_audience: a.target_audience });
@@ -204,10 +204,10 @@ export default function AnnouncementsPage() {
                         </button>
                       )}
                       {a.status === 'DRAFT' && (
-                        <button type="button" className="btn btn-accent" onClick={() => void handleTransition(a.id, 'PUBLISHED')}>Publish</button>
+                        <button type="button" className="btn btn-sm btn-accent" onClick={() => void handleTransition(a.id, 'PUBLISHED')}>Publish</button>
                       )}
                       {a.status !== 'ARCHIVED' && (
-                        <button type="button" className="btn" onClick={() => void handleTransition(a.id, 'ARCHIVED')}>Archive</button>
+                        <button type="button" className="btn btn-sm btn-danger" onClick={() => void handleTransition(a.id, 'ARCHIVED')}>Archive</button>
                       )}
                     </div>
                   </>

@@ -297,21 +297,18 @@ export default function AcademicManagementPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Academic Management (ADM-ACA)</h1>
-          <p>
-            Navigation Option 6 routes directly to B1 Attendance, B2 Register, B3 Homework, B5
-            Examinations, B6/B7 Results, and Centralized Timetable (B4 Assignments remain Teacher-owned).
-          </p>
+          <h1>Academic Management</h1>
+          <p>Manage daily attendance, class registers, homework, exams, published results, and timetable.</p>
         </div>
       </div>
 
       <div className="tabs">
-        <button type="button" className={`tab-btn ${tab === 'attendance' ? 'active' : ''}`} onClick={() => setTab('attendance')}>B1 Attendance</button>
-        <button type="button" className={`tab-btn ${tab === 'register' ? 'active' : ''}`} onClick={() => setTab('register')}>B2 Class Register</button>
-        <button type="button" className={`tab-btn ${tab === 'homework' ? 'active' : ''}`} onClick={() => setTab('homework')}>B3 Homework</button>
-        <button type="button" className={`tab-btn ${tab === 'exams' ? 'active' : ''}`} onClick={() => setTab('exams')}>B5 Examinations</button>
-        <button type="button" className={`tab-btn ${tab === 'results' ? 'active' : ''}`} onClick={() => setTab('results')}>B6/B7 Results</button>
-        <button type="button" className={`tab-btn ${tab === 'timetable' ? 'active' : ''}`} onClick={() => setTab('timetable')}>Centralized Timetable</button>
+        <button type="button" className={`tab-btn ${tab === 'attendance' ? 'active' : ''}`} onClick={() => setTab('attendance')}>Attendance</button>
+        <button type="button" className={`tab-btn ${tab === 'register' ? 'active' : ''}`} onClick={() => setTab('register')}>Class Register</button>
+        <button type="button" className={`tab-btn ${tab === 'homework' ? 'active' : ''}`} onClick={() => setTab('homework')}>Homework</button>
+        <button type="button" className={`tab-btn ${tab === 'exams' ? 'active' : ''}`} onClick={() => setTab('exams')}>Examinations</button>
+        <button type="button" className={`tab-btn ${tab === 'results' ? 'active' : ''}`} onClick={() => setTab('results')}>Results</button>
+        <button type="button" className={`tab-btn ${tab === 'timetable' ? 'active' : ''}`} onClick={() => setTab('timetable')}>Timetable</button>
       </div>
 
       {error && <ErrorState message={error} onRetry={load} />}

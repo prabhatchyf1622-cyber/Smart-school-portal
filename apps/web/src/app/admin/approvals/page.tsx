@@ -68,11 +68,8 @@ export default function ApprovalsPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Approvals Governance Workspace (ADM-APR)</h1>
-          <p>
-            Requests route by financial policy threshold. Decisions atomically update the source
-            module (Expenses, Leave, Concessions/Refunds) with immutable history.
-          </p>
+          <h1>Approvals</h1>
+          <p>Review and decide expense requests, fee concessions, and staff leave approvals with audit history.</p>
         </div>
       </div>
 
@@ -87,20 +84,21 @@ export default function ApprovalsPage() {
               (r.state === 'PENDING' || r.state === 'RETURNED') &&
               (me?.user.role === 'DIRECTOR' || r.assigned_approver_role === 'ADMINISTRATOR');
             return (
-              <section key={r.id} className="card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+              <section key={r.id} className="card" style={{ borderLeft: `4px solid ${r.state === 'APPROVED' ? 'var(--success)' : r.state === 'REJECTED' ? 'var(--danger)' : 'var(--amber)'}` }}>
+                <div className="card-header-row" style={{ marginBottom: 6 }}>
                   <div>
-                    <strong>{r.category}</strong> &bull; Requested by {r.requester_name}
-                    {r.amount_involved && <span> &bull; Amount: ₹{r.amount_involved}</span>}
+                    <strong style={{ fontSize: 14.5 }}>{r.category.replace(/_/g, ' ')}</strong>
+                    <span style={{ color: 'var(--ink-muted)', fontSize: 13 }}> &bull; Requested by {r.requester_name}</span>
+                    {r.amount_involved && <span className="code-pill" style={{ marginLeft: 8 }}>₹{r.amount_involved}</span>}
                   </div>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    <span className="badge">Authority: {r.assigned_approver_role}</span>
+                  <div className="table-actions">
+                    <span className="badge badge-info">Authority: {r.assigned_approver_role}</span>
                     <span className={`badge ${r.state === 'APPROVED' ? 'badge-success' : r.state === 'REJECTED' ? 'badge-danger' : 'badge-warning'}`}>
                       {r.state}
                     </span>
                   </div>
                 </div>
-                <p style={{ margin: '8px 0', fontSize: 14 }}>{r.summary}</p>
+                <p style={{ margin: '4px 0 8px', fontSize: 13.5 }}>{r.summary}</p>
 
                 {r.history.length > 0 && (
                   <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginBottom: 8 }}>
@@ -110,18 +108,18 @@ export default function ApprovalsPage() {
                 )}
 
                 {(r.state === 'PENDING' || r.state === 'RETURNED') && (
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <div className="table-actions">
                     <input
-                      style={{ flex: 1, minWidth: 220, padding: '7px 10px', borderRadius: 8, border: '1px solid var(--border)' }}
+                      style={{ flex: 1, minWidth: 220, padding: '7px 10px', borderRadius: 8, border: '1px solid var(--border)', fontSize: 13 }}
                       placeholder="Decision remarks..."
                       value={remarksMap[r.id] ?? ''}
                       onChange={(e) => setRemarksMap({ ...remarksMap, [r.id]: e.target.value })}
                     />
                     {canDecide ? (
                       <>
-                        <button type="button" className="btn btn-accent" onClick={() => void decide(r, 'APPROVED')}>Approve</button>
-                        <button type="button" className="btn" onClick={() => void decide(r, 'RETURNED')}>Return</button>
-                        <button type="button" className="btn btn-danger" onClick={() => void decide(r, 'REJECTED')}>Reject</button>
+                        <button type="button" className="btn btn-sm btn-accent" onClick={() => void decide(r, 'APPROVED')}>Approve</button>
+                        <button type="button" className="btn btn-sm" onClick={() => void decide(r, 'RETURNED')}>Return</button>
+                        <button type="button" className="btn btn-sm btn-danger" onClick={() => void decide(r, 'REJECTED')}>Reject</button>
                       </>
                     ) : (
                       <span className="badge badge-warning">Requires Director Approval</span>

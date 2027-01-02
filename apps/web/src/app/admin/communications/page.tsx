@@ -9,8 +9,8 @@ export default function AdminCommunicationsPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Unified Communications &amp; Moderation (ADM-COM)</h1>
-          <p>Authorized parent, student, and staff conversations with moderation queue and call signaling.</p>
+          <h1>Communications</h1>
+          <p>Authorized messaging between school leadership, teachers, parents, and students.</p>
         </div>
       </div>
       <UnifiedChatPanel />
