@@ -190,8 +190,8 @@ export default function StudentsPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Students &amp; Guardians Management (ADM-STU)</h1>
-          <p>Authoritative owner of official Student Profiles and verified Guardian–Student links.</p>
+          <h1>Students &amp; Guardians</h1>
+          <p>Manage official student profiles, guardian records, and verified family links.</p>
         </div>
       </div>
 

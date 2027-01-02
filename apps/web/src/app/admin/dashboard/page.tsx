@@ -331,43 +331,51 @@ export default function AdminDashboardPage() {
 
               <div className="card">
                 <h3>Upcoming Examinations</h3>
-                {data.academic_overview.upcoming_examinations.map((ex) => (
-                  <div key={ex.id} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <strong>{ex.name}</strong>
-                      <span className="badge badge-info">{ex.state}</span>
+                {data.academic_overview.upcoming_examinations.length === 0 ? (
+                  <p style={{ fontSize: 13, color: 'var(--ink-muted)', margin: 0 }}>No upcoming examinations scheduled.</p>
+                ) : (
+                  data.academic_overview.upcoming_examinations.map((ex) => (
+                    <div key={ex.id} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <strong>{ex.name}</strong>
+                        <span className="badge badge-info">{ex.state}</span>
+                      </div>
+                      <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                        {ex.exam_type} &bull; {ex.scheduled_papers} scheduled paper(s)
+                      </div>
                     </div>
-                    <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                      {ex.exam_type} &bull; {ex.scheduled_papers} scheduled paper(s)
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
 
               <div className="card">
                 <h3>Recently Published Results</h3>
-                {data.academic_overview.recently_published_results.map((r, idx) => (
-                  <div key={`${r.examination_name}-${r.state}-${idx}`} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <strong>{r.examination_name}</strong>
-                      <span className={`badge ${r.state === 'PUBLISHED' || r.state === 'CORRECTED' ? 'badge-success' : 'badge-warning'}`}>
-                        {r.state}
-                      </span>
+                {data.academic_overview.recently_published_results.length === 0 ? (
+                  <p style={{ fontSize: 13, color: 'var(--ink-muted)', margin: 0 }}>No published results yet.</p>
+                ) : (
+                  data.academic_overview.recently_published_results.map((r, idx) => (
+                    <div key={`${r.examination_name}-${r.state}-${idx}`} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <strong>{r.examination_name}</strong>
+                        <span className={`badge ${r.state === 'PUBLISHED' || r.state === 'CORRECTED' ? 'badge-success' : 'badge-warning'}`}>
+                          {r.state}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                        Students: {r.student_count}
+                      </div>
                     </div>
-                    <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                      Students: {r.student_count}
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
           </section>
 
           {/* Fees & Finance Overview */}
           <section className="card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <h3 style={{ margin: 0 }}>Fees &amp; Finance Overview (Sandbox Adapter Mode)</h3>
-              <Link href="/admin/fees-finance" className="btn">
+            <div className="card-header-row">
+              <h3 style={{ margin: 0 }}>Fees &amp; Finance Overview</h3>
+              <Link href="/admin/fees-finance" className="btn btn-sm btn-soft">
                 Open Fees &amp; Finance
               </Link>
             </div>
@@ -454,10 +462,10 @@ export default function AdminDashboardPage() {
             </section>
 
             <section className="card">
-              <h3>Quick Actions (10 Module Shortcuts)</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              <h3>Quick Actions</h3>
+              <div className="quick-actions-grid">
                 {QUICK_ACTIONS.map((qa) => (
-                  <Link key={qa.label} href={qa.href} className="btn btn-pill btn-soft">
+                  <Link key={qa.label} href={qa.href} className="btn btn-sm btn-soft" style={{ justifyContent: 'flex-start' }}>
                     {qa.label}
                   </Link>
                 ))}

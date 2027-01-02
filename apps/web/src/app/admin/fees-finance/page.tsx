@@ -164,8 +164,8 @@ export default function FeesFinancePage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Fees &amp; Finance Management (ADM-FIN)</h1>
-          <p>{data?.sandbox_notice ?? 'Sandbox Payment Adapter Mode — No real money transferred.'}</p>
+          <h1>Fees &amp; Finance</h1>
+          <p>{data?.sandbox_notice ?? 'Track fee collection, invoices, receipts, concessions, and school expenses.'}</p>
         </div>
       </div>
 
@@ -176,23 +176,23 @@ export default function FeesFinancePage() {
       {data && (
         <>
           <div className="grid-3">
-            <div className="card">
+            <div className="card kpi-emerald">
               <div className="stat-label">Collected (Successful Only)</div>
               <div className="stat-value">₹{data.summary.total_collected}</div>
             </div>
-            <div className="card">
+            <div className="card kpi-amber">
               <div className="stat-label">Pending Fees</div>
               <div className="stat-value">₹{data.summary.total_pending}</div>
             </div>
-            <div className="card">
+            <div className="card kpi-coral">
               <div className="stat-label">Overdue Fees</div>
-              <div className="stat-value" style={{ color: 'var(--danger)' }}>₹{data.summary.total_overdue}</div>
+              <div className="stat-value">₹{data.summary.total_overdue}</div>
             </div>
           </div>
 
           <div className="grid-2">
             <section className="card">
-              <h3>Assign Student Fee Obligation (C2)</h3>
+              <h3>Assign Student Fee Obligation</h3>
               <form onSubmit={handleCreateFeeItem} className="form-grid">
                 <div className="field">
                   <label>Student</label>
@@ -219,7 +219,7 @@ export default function FeesFinancePage() {
             </section>
 
             <section className="card">
-              <h3>Record School Expense (C7)</h3>
+              <h3>Record School Expense</h3>
               <form onSubmit={handleCreateExpense} className="form-grid">
                 <div className="field">
                   <label>Category</label>
@@ -234,7 +234,7 @@ export default function FeesFinancePage() {
                   <input required value={expForm.description} onChange={(e) => setExpForm({ ...expForm, description: e.target.value })} />
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <button type="submit" className="btn">Submit Expense for Approval</button>
+                  <button type="submit" className="btn btn-accent">Submit Expense for Approval</button>
                 </div>
               </form>
             </section>

@@ -128,8 +128,8 @@ export default function TeachersStaffPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Teachers &amp; Staff Management (ADM-STAFF)</h1>
-          <p>Staff profiles, E1 workload visibility (from centralized allocations/timetable), and E2 attendance.</p>
+          <h1>Teachers &amp; Staff</h1>
+          <p>Faculty directory, subject workload, attendance tracking, and staff duties.</p>
         </div>
       </div>
 

@@ -58,13 +58,13 @@ export default function ActivityLogsPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Activity &amp; Security Audit Logs (ADM-AUD)</h1>
-          <p>Backed by append-only PostgreSQL tables protected against UPDATE and DELETE mutations.</p>
+          <h1>Activity &amp; Security Logs</h1>
+          <p>Read-only chronological record of administrative actions and account security events.</p>
         </div>
         <select
           value={moduleFilter}
           onChange={(e) => setModuleFilter(e.target.value)}
-          style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid var(--border)' }}
+          style={{ padding: '8px 12px', borderRadius: 10, border: '1px solid var(--border)', background: '#ffffff', fontSize: 13 }}
         >
           <option value="">All Modules</option>
           <option value="Identity">Identity</option>
@@ -84,9 +84,12 @@ export default function ActivityLogsPage() {
       {loading && <LoadingState />}
 
       {!loading && (
-        <div className="grid-2">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <section className="card">
-            <h3>Immutable Audit Events ({auditRows.length})</h3>
+            <div className="card-header-row">
+              <h3 style={{ margin: 0 }}>Immutable Audit Events ({auditRows.length})</h3>
+              <span className="badge badge-success">Verified Append-Only</span>
+            </div>
             <div className="table-wrap">
               <table className="data-table">
                 <thead>
@@ -100,10 +103,19 @@ export default function ActivityLogsPage() {
                 <tbody>
                   {auditRows.map((a) => (
                     <tr key={a.id}>
-                      <td>{new Date(a.occurred_at).toLocaleString()}</td>
-                      <td>{a.actor_name ?? 'System'} ({a.actor_role})</td>
-                      <td>{a.module}</td>
-                      <td><strong>{a.action}</strong></td>
+                      <td className="cell-nowrap" style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
+                        {new Date(a.occurred_at).toLocaleString()}
+                      </td>
+                      <td className="cell-nowrap">
+                        <strong>{a.actor_name ?? 'System'}</strong>{' '}
+                        {a.actor_role && <span className="badge">{a.actor_role}</span>}
+                      </td>
+                      <td className="cell-nowrap">
+                        <span className="badge badge-info">{a.module}</span>
+                      </td>
+                      <td>
+                        <span className="code-pill">{a.action}</span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -112,7 +124,10 @@ export default function ActivityLogsPage() {
           </section>
 
           <section className="card">
-            <h3>Security Events ({secRows.length})</h3>
+            <div className="card-header-row">
+              <h3 style={{ margin: 0 }}>Security Events ({secRows.length})</h3>
+              <span className="badge badge-warning">Access Monitoring</span>
+            </div>
             <div className="table-wrap">
               <table className="data-table">
                 <thead>
@@ -126,10 +141,18 @@ export default function ActivityLogsPage() {
                 <tbody>
                   {secRows.map((s) => (
                     <tr key={s.id}>
-                      <td>{new Date(s.occurred_at).toLocaleString()}</td>
-                      <td><strong>{s.event_type}</strong></td>
-                      <td><span className={`badge ${s.severity === 'HIGH' || s.severity === 'CRITICAL' ? 'badge-danger' : 'badge-warning'}`}>{s.severity}</span></td>
-                      <td>{s.actor_name ?? 'Anonymous / System'}</td>
+                      <td className="cell-nowrap" style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
+                        {new Date(s.occurred_at).toLocaleString()}
+                      </td>
+                      <td>
+                        <span className="code-pill">{s.event_type}</span>
+                      </td>
+                      <td className="cell-nowrap">
+                        <span className={`badge ${s.severity === 'HIGH' || s.severity === 'CRITICAL' ? 'badge-danger' : 'badge-warning'}`}>
+                          {s.severity}
+                        </span>
+                      </td>
+                      <td className="cell-nowrap">{s.actor_name ?? 'Anonymous / System'}</td>
                     </tr>
                   ))}
                 </tbody>

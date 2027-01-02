@@ -214,8 +214,8 @@ export default function ClassesSectionsPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Classes, Sections &amp; Allocations (ADM-CLS)</h1>
-          <p>Separate Class and Section structure, Class Teacher history, Subject allocation, and Student section transfers.</p>
+          <h1>Classes &amp; Sections</h1>
+          <p>Academic structure, class teacher assignments, subjects, and student section transfers.</p>
         </div>
       </div>
 
@@ -226,15 +226,15 @@ export default function ClassesSectionsPage() {
       {data && (
         <>
           <div className="grid-3">
-            <div className="card">
+            <div className="card kpi-blue">
               <div className="stat-label">Total Active Classes</div>
               <div className="stat-value">{data.summary.class_count}</div>
             </div>
-            <div className="card">
+            <div className="card kpi-emerald">
               <div className="stat-label">Total Active Sections</div>
               <div className="stat-value">{data.summary.section_count}</div>
             </div>
-            <div className="card">
+            <div className="card kpi-amber">
               <div className="stat-label">Sections Without Class Teacher</div>
               <div className="stat-value">{data.summary.sections_without_class_teacher}</div>
             </div>

@@ -125,11 +125,8 @@ export default function AdmissionsPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>Admissions Management (ADM-ADM)</h1>
-          <p>
-            Applications stay isolated from official Student Profiles until an APPROVED application
-            undergoes explicit transactional conversion.
-          </p>
+          <h1>Admissions</h1>
+          <p>Review incoming applications, approve applicants, and enroll students cleanly.</p>
         </div>
       </div>
 
@@ -214,10 +211,13 @@ export default function AdmissionsPage() {
               <tbody>
                 {apps.map((a) => (
                   <tr key={a.id}>
-                    <td>{a.application_number}</td>
-                    <td><strong>{a.applicant_name}</strong></td>
-                    <td>{a.target_class_name}</td>
-                    <td>{a.guardian_name} ({a.guardian_phone})</td>
+                    <td className="cell-nowrap"><span className="code-pill">{a.application_number}</span></td>
+                    <td className="cell-nowrap"><strong>{a.applicant_name}</strong></td>
+                    <td className="cell-nowrap"><span className="badge badge-info">{a.target_class_name}</span></td>
+                    <td className="cell-nowrap" style={{ fontSize: 12.5 }}>
+                      <div><strong>{a.guardian_name}</strong></div>
+                      <div style={{ color: 'var(--ink-muted)' }}>{a.guardian_phone}</div>
+                    </td>
                     <td>
                       <span className={`badge ${a.state === 'CONVERTED' || a.state === 'APPROVED' ? 'badge-success' : a.state === 'REJECTED' ? 'badge-danger' : 'badge-warning'}`}>
                         {a.state}

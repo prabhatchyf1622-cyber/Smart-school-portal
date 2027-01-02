@@ -107,11 +107,8 @@ export default function UserManagementPage() {
     <PortalShell>
       <div className="page-header">
         <div>
-          <h1>User &amp; Role Management (ADM-USR)</h1>
-          <p>
-            Max 1 Director and 1 Administrator account enforced at database level; multiple individual
-            Teacher, Parent, and Student accounts.
-          </p>
+          <h1>User Management</h1>
+          <p>Manage portal accounts, roles, access status, and password resets across the school.</p>
         </div>
       </div>
 
@@ -166,22 +163,31 @@ export default function UserManagementPage() {
               <tbody>
                 {users.map((u) => (
                   <tr key={u.id}>
-                    <td><strong>{u.display_name}</strong></td>
-                    <td>{u.email}</td>
-                    <td><span className="badge badge-info">{u.role}</span></td>
-                    <td><span className={`badge ${u.status === 'ACTIVE' ? 'badge-success' : 'badge-warning'}`}>{u.status}</span></td>
-                    <td style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      {u.status !== 'ACTIVE' && (
-                        <button type="button" className="btn" onClick={() => void handleStatus(u.id, 'ACTIVE')}>Activate</button>
-                      )}
-                      {u.status === 'ACTIVE' && u.role !== 'DIRECTOR' && (
-                        <button type="button" className="btn" onClick={() => void handleStatus(u.id, 'INACTIVE')}>Deactivate</button>
-                      )}
-                      {u.status !== 'ARCHIVED' && u.role !== 'DIRECTOR' && (
-                        <button type="button" className="btn btn-danger" onClick={() => void handleStatus(u.id, 'ARCHIVED')}>Archive</button>
-                      )}
-                      <button type="button" className="btn" onClick={() => setResetTarget(u)}>Reset Password</button>
-                      <button type="button" className="btn" onClick={() => void handleRevokeSessions(u.id)}>Revoke Sessions</button>
+                    <td className="cell-nowrap">
+                      <span className="user-cell">
+                        <span className="avatar-circle" aria-hidden="true">
+                          {u.display_name.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase()}
+                        </span>
+                        <strong>{u.display_name}</strong>
+                      </span>
+                    </td>
+                    <td style={{ fontSize: 12.5 }}>{u.email}</td>
+                    <td className="cell-nowrap"><span className="badge badge-info">{u.role}</span></td>
+                    <td className="cell-nowrap"><span className={`badge ${u.status === 'ACTIVE' ? 'badge-success' : 'badge-warning'}`}>{u.status}</span></td>
+                    <td className="cell-nowrap">
+                      <div className="table-actions">
+                        {u.status !== 'ACTIVE' && (
+                          <button type="button" className="btn btn-sm btn-soft" onClick={() => void handleStatus(u.id, 'ACTIVE')}>Activate</button>
+                        )}
+                        {u.status === 'ACTIVE' && u.role !== 'DIRECTOR' && (
+                          <button type="button" className="btn btn-sm" onClick={() => void handleStatus(u.id, 'INACTIVE')}>Deactivate</button>
+                        )}
+                        {u.status !== 'ARCHIVED' && u.role !== 'DIRECTOR' && (
+                          <button type="button" className="btn btn-sm btn-danger" onClick={() => void handleStatus(u.id, 'ARCHIVED')}>Archive</button>
+                        )}
+                        <button type="button" className="btn btn-sm" onClick={() => setResetTarget(u)}>Reset Password</button>
+                        <button type="button" className="btn btn-sm" onClick={() => void handleRevokeSessions(u.id)}>Revoke Sessions</button>
+                      </div>
                     </td>
                   </tr>
                 ))}

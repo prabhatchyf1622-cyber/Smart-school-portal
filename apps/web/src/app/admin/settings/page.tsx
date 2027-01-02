@@ -351,26 +351,46 @@ export default function SchoolSettingsPage() {
             </div>
           </section>
 
-          <div className="grid-2">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <section className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-                <h3 style={{ margin: 0 }}>G6 Backup &amp; Data Management Oversight</h3>
-                <button type="button" className="btn btn-accent" onClick={() => void handleCreateBackup()}>
+              <div className="card-header-row">
+                <div>
+                  <h3 style={{ margin: 0 }}>Backups &amp; Snapshots</h3>
+                  <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'var(--ink-muted)' }}>
+                    Manual verified database snapshot history and checksum checks.
+                  </p>
+                </div>
+                <button type="button" className="btn btn-accent btn-sm" onClick={() => void handleCreateBackup()}>
                   Run Verified Snapshot Backup
                 </button>
               </div>
               {data.backup_events.map((b) => (
-                <div key={b.id} style={{ padding: '6px 0', borderBottom: '1px solid var(--border)', fontSize: 12.5, display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <div
+                  key={b.id}
+                  style={{
+                    padding: '10px 0',
+                    borderBottom: '1px solid var(--border)',
+                    fontSize: 12.5,
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 10
+                  }}
+                >
                   <div>
-                    <strong>{b.event_type}</strong> &bull; {b.backup_reference}
-                    <div style={{ color: 'var(--ink-muted)' }}>{b.status} &bull; {new Date(b.occurred_at).toLocaleString()}</div>
+                    <strong>{b.event_type}</strong> &bull; <span className="code-pill">{b.backup_reference}</span>
+                    <div style={{ color: 'var(--ink-muted)', marginTop: 4 }}>
+                      <span className={`badge ${b.status === 'VERIFIED' ? 'badge-success' : 'badge-info'}`}>{b.status}</span>{' '}
+                      &bull; {new Date(b.occurred_at).toLocaleString()}
+                    </div>
                   </div>
                   {b.event_type === 'BACKUP_COMPLETED' && b.backup_reference.endsWith('.json') && (
-                    <div style={{ display: 'flex', gap: 6 }}>
-                      <button type="button" className="btn" onClick={() => void handleVerifyBackup(b.backup_reference)}>
+                    <div className="table-actions">
+                      <button type="button" className="btn btn-sm" onClick={() => void handleVerifyBackup(b.backup_reference)}>
                         Verify Checksum
                       </button>
-                      <button type="button" className="btn" onClick={() => void handleRequestRestore(b.backup_reference)}>
+                      <button type="button" className="btn btn-sm btn-soft" onClick={() => void handleRequestRestore(b.backup_reference)}>
                         Request Restore
                       </button>
                     </div>
